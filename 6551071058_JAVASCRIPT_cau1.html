@@ -1,0 +1,19 @@
+<!DOCTYPE html> 
+<html> 
+<meta charset=utf-8 /> 
+<title>JS DOM paragraph style</title> 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>  
+<body> 
+<p id ="text">JavaScript Exercises - w3resource</p>  
+<div> 
+<button id="jsstyle" 
+onclick="js_style()">Style</button> 
+</div>
+<script>
+    $("#jsstyle").click(function()
+{
+    $("#text").css({"font-size": "30px", "color": "green", "font-family": "sans-serif"});
+});
+</script>
+</body></html> 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {font-family:'Lato',sans-serif;padding: 30px;}
+
+h4{text-align: center}
+
+.checkbox-card{
+	border: 1px solid #f4f4f4;
+	padding: 15px;
+}
+
+.passport-box{
+	display: none
+}
+
+.apply-box{
+	margin-top: 10px;
+	display: none
+}
+    </style>
+    
+</head>
+<body>
+    <h4>Checkbox Div Hide Show</h4>
+
+<div class="checkbox-card">
+	<label for="">Do You have Passport</label>
+	<div class="checkbox">
+		<label>
+			<input type="checkbox" class="checkme">Yes
+		</label>
+	</div>
+	<div class="passport-box">
+		<input type="text" placeholder="Enter Passport Number" 
+		class="form-control">
+	</div>
+	<div class="apply-box">
+		<a href="">Apply For Passport</a>
+	</div>
+</div>
+<br>
+<div class="checkbox-card">
+	<label for="">Do You have Credit Card</label>
+	<div class="checkbox">
+		<label>
+			<input type="checkbox" class="checkme">Yes
+		</label>
+	</div>
+	<div class="passport-box">
+		<input type="text" placeholder="Enter Credit Card Number" 
+		class="form-control">
+	</div>
+	<div class="apply-box">
+		<a href="">Apply For Credit Card</a>
+	</div>
+</div>
+
+<script>
+        document.querySelectorAll('.checkme').forEach(cb => {
+  cb.addEventListener('change', () => {
+    const box = cb.closest('.checkbox-card');
+    box.querySelector('.passport-box').style.display = cb.checked ? 'block' : 'none';
+    box.querySelector('.apply-box').style.display = cb.checked ? 'none' : 'block';
+  });
+});
+</script>
+</body>
+</body>
+</html>

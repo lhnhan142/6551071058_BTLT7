@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tabs jQuery Example</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body {
+  font-family: Arial;
+  margin: 50px;
+}
+
+.tabs {
+  width: 400px;
+  border: 1px solid #ccc;
+}
+
+.tab-header {
+  display: flex;
+  background-color: #c5e87d;
+}
+
+.tab-header div {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  cursor: pointer;
+  background-color: #c5e87d;
+  border-right: 1px solid #aaa;
+  font-weight: bold;
+}
+
+.tab-header div.active {
+  background-color: #2b91d9;
+  color: white;
+}
+
+.tab-content {
+  padding: 15px;
+  border-top: none;
+  background-color: white;
+}
+.tab-content div {
+  display: none;
+}
+.tab-content div.active {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+<h2>Tabs jQuery - Ví dụ</h2>
+
+<div class="tabs">
+  <div class="tab-header">
+    <div class="tab-link active" data-tab="tab1">THÔNG TIN CHÍNH</div>
+    <div class="tab-link" data-tab="tab2">HÌNH ẢNH</div>
+    <div class="tab-link" data-tab="tab3">SEO</div>
+  </div>
+  <div class="tab-content">
+    <div id="tab1" class="active">Nội dung tab thông tin chính.</div>
+    <div id="tab2">Nội dung tab hình ảnh.</div>
+    <div id="tab3">Nội dung tab SEO.</div>
+  </div>
+</div>
+
+<script>
+$(document).ready(function(){
+  $(".tab-link").click(function(){
+    var tab_id = $(this).attr("data-tab");
+
+    $(".tab-link").removeClass("active");
+    $(".tab-content div").removeClass("active");
+
+    $(this).addClass("active");
+    $("#" + tab_id).addClass("active");
+  });
+});
+</script>
+
+</body>
+</html>

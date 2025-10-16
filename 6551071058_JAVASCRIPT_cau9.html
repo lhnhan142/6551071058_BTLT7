@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Form Validation</title>
+<script>
+function clearForm() {
+    document.getElementById("myForm").reset();
+}
+
+function validateForm() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var dob = document.getElementById("dob").value;
+    var zip = document.getElementById("zip").value;
+    var sexMale = document.getElementById("male").checked;
+    var sexFemale = document.getElementById("female").checked;
+
+    // Kiểm tra các trường bắt buộc
+    if (name == "" || (!sexMale && !sexFemale) || email == "" || dob == "" || zip == "") {
+        alert("Vui lòng nhập đầy đủ các trường có dấu *");
+        return false;
+    }
+
+    // Kiểm tra email
+    var emailPattern = /^[^@]+@[^@]+\.[^@]+$/;
+    if (!emailPattern.test(email)) {
+        alert("Email không hợp lệ!");
+        return false;
+    }
+
+    // Kiểm tra ngày tháng năm sinh
+    var datePattern = /^(0[1-9]|1[0-2])[\/\-](0[1-9]|[12][0-9]|3[01])[\/\-](\d{4})$/;
+    if (!datePattern.test(dob)) {
+        alert("Ngày sinh phải có dạng mm/dd/yyyy hoặc mm-dd-yyyy");
+        return false;
+    }
+    var parts = dob.split(/[-\/]/);
+    var year = parseInt(parts[2]);
+    var now = new Date();
+    var currentYear = now.getFullYear();
+    if (year >= currentYear) {
+        alert("Năm sinh phải nhỏ hơn năm hiện tại!");
+        return false;
+    }
+
+    // Kiểm tra Zip code
+    if (!/^\d{5}$/.test(zip)) {
+        alert("Zip code phải có đúng 5 số!");
+        return false;
+    }
+
+    alert("Dữ liệu hợp lệ! Gửi thành công!");
+    return true;
+}
+</script>
+</head>
+
+<body>
+<h2>Personal Information</h2>
+<form id="myForm">
+  Enter name*: <input type="text" id="name"><br><br>
+  Sex*: 
+  <input type="radio" id="male" name="sex">Male
+  <input type="radio" id="female" name="sex">Female<br><br>
+  Enter email address*: <input type="text" id="email"><br><br>
+  Enter birthday (MM/DD/YYYY)*: <input type="text" id="dob"><br><br>
+  Enter 5-digit ZIP code*: <input type="text" id="zip"><br><br>
+
+  <input type="button" value="Finish" onclick="validateForm()">
+  <input type="button" value="Clear" onclick="clearForm()">
+</form>
+</body>
+</html>
